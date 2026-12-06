@@ -203,7 +203,7 @@ function App() {
               <div className="visual-window"><div className="visual-window-top"><span /><span /><span /><b>{project.name}</b></div>
                 {project.visual === 'glam' ? <div className="glam-preview"><div className="glam-nav">GLAMVYA <span>DISCOVER&nbsp;&nbsp; SERVICES&nbsp;&nbsp; ACCOUNT</span></div><div className="glam-content"><small>BEAUTY, ON YOUR TERMS</small><strong>Your moment.<br /><i>Your beauty.</i></strong><span className="glam-cta">EXPLORE SERVICES ↗</span></div><div className="glam-side">BOOK · CONNECT · GLOW</div></div> : project.visual === 'flow' ? <div className="flow-preview"><div className="flow-sidebar"><i /><i /><i /><i /></div><div className="flow-main"><small>WORKSPACE / OVERVIEW</small><b>Good work,<br />in motion.</b><div className="flow-bars"><i /><i /><i /></div></div></div> : <div className="pdf-preview"><div className="pdf-sheet"><span>PDF</span><b>Make documents<br />work for you.</b><i /><i /><i /></div><div className="pdf-tools">MERGE&nbsp; · &nbsp;CONVERT&nbsp; · &nbsp;ORGANIZE</div></div>}
               </div>
-              <span className="project-index">{project.number} / 03</span>
+              <span className="project-index">{project.number} / 07</span>
             </div>
             <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">Explore repository <FaExternalLinkAlt /></a></div>
           </article>)}</div>
@@ -214,12 +214,13 @@ function App() {
           <div className="section-wrap">
             <div className="section-heading"><div><span className="section-kicker">04 / THE JOURNEY</span><h2>Experience that<br /><em>keeps evolving.</em></h2></div><p className="section-intro">A growing journey across development teams, product challenges and hands-on learning.</p></div>
             <div className="timeline">{experience.map((item, index) => <div className="timeline-item" key={item.company}><div className="timeline-marker"><span>0{index + 1}</span></div><div className="timeline-content"><div className="timeline-top"><h3>{item.company}</h3><span>{item.period}</span></div><b>{item.role}</b><p>{item.note}</p></div></div>)}</div>
+            <div className="education-card"><span className="section-kicker">EDUCATION</span><div><h3>Bachelor of Computer Applications (BCA)</h3><p>Mahatma Gandhi Kashi Vidyapeeth · Prayagraj, India</p></div></div>
             <div className="journey-note"><span className="note-icon">✳</span><p>Every project adds a new perspective. The goal stays the same: <b>build better software and create meaningful impact.</b></p></div>
           </div>
         </section>
 
         <section className="contact-section section-wrap" id="contact">
-          <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">05 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer">Connect on GitHub <FaExternalLinkAlt /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
+          <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">05 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="mailto:prateeksri121@gmail.com">Email me <FaExternalLinkAlt /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><a href="mailto:prateeksri121@gmail.com">prateeksri121@gmail.com</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
         </section>
       </main>
 
