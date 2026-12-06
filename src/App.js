@@ -1,66 +1,192 @@
+import React, { useEffect, useState } from 'react'
+import {
+  FaArrowRight, FaArrowUpRightFromSquare, FaBars, FaCheck,
+  FaCode, FaGithub, FaLinkedin, FaMoon, FaSun, FaTimes
+} from 'react-icons/fa'
 import './App.css'
-import { useEffect, useState } from 'react'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import Preloader from '../src/components/Pre'
-import Home from './pages/Home.js'
-import About from './pages/About'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import Project from './pages/Project'
-import Contact from './pages/Contact'
 
-function App () {
-  const [load, upadateLoad] = useState(true)
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0
-  })
-  console.log(mousePosition)
-
-  useEffect(() => {
-    const mouseMove = e => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY
-      })
-    }
-
-    window.addEventListener('mousemove', mouseMove)
-
-    return () => {
-      window.removeEventListener('mousemove', mouseMove)
-    }
-  }, [])
-
-  const variants = {
-    default: {
-      x: mousePosition.x - 16,
-      y: mousePosition.y - 16
-    }
+const projects = [
+  {
+    number: '01',
+    name: 'GLAMVYA',
+    type: 'Beauty services marketplace',
+    description: 'A managed beauty-booking marketplace connecting customers with verified beauty professionals. Designed around reliable booking, artist assignment, payments and a thoughtful multi-role experience.',
+    tags: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Razorpay'],
+    featured: true,
+    visual: 'glam',
+    link: 'https://github.com/PrateekSrivastava1996/glam-marketplace'
+  },
+  {
+    number: '02',
+    name: 'ProjectFlow',
+    type: 'Project management experience',
+    description: 'A web product focused on organizing work into a clear, structured experience — from planning and collaboration to execution.',
+    tags: ['React', 'JavaScript', 'Web application'],
+    visual: 'flow',
+    link: 'https://github.com/PrateekSrivastava1996/projectflow'
+  },
+  {
+    number: '03',
+    name: 'PDF Web',
+    type: 'Document utility',
+    description: 'A browser-based PDF utility project exploring practical document workflows and a straightforward user experience.',
+    tags: ['JavaScript', 'Web', 'PDF'],
+    visual: 'pdf',
+    link: 'https://github.com/PrateekSrivastava1996/pdf_web'
   }
+]
+
+const skillGroups = [
+  { title: 'Frontend', items: ['React.js', 'Next.js', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap'] },
+  { title: 'Backend & data', items: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs', 'MySQL'] },
+  { title: 'Tools & delivery', items: ['Git & GitHub', 'Vercel', 'Render', 'Postman', 'SEO', 'Performance optimization'] }
+]
+
+const experience = [
+  { company: 'Eminence Technology', role: 'Full Stack / React development', note: 'Building and maintaining web application experiences across frontend and backend workflows.' },
+  { company: 'Chetu', role: 'Full Stack / React development', note: 'Working on application features, integrations and production-focused web development.' },
+  { company: 'Arudan Technologies', role: 'Full Stack Developer Trainee', note: 'Developed foundational skills across web development and application engineering.' }
+]
+
+function App() {
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('prateek-theme') || 'dark' } catch (e) { return 'dark' }
+  })
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false)
-    }, 1200)
+    document.documentElement.setAttribute('data-theme', theme)
+    try { localStorage.setItem('prateek-theme', theme) } catch (e) {}
+  }, [theme])
 
-    return () => clearTimeout(timer)
+  useEffect(() => {
+    const sections = document.querySelectorAll('main section[id]')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id)
+      })
+    }, { rootMargin: '-35% 0px -55% 0px' })
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
   }, [])
+
+  const closeMenu = () => setMenuOpen(false)
+  const navItems = [['home', 'Home'], ['about', 'About'], ['work', 'Work'], ['experience', 'Experience'], ['contact', 'Contact']]
 
   return (
-    <div className='App'>
-      <motion.div className='cursor' variants={variants} animate='default' />
-      <Router>
-        <Preloader load={load} />
-        <div className='App' id={load ? 'no-scroll' : 'scroll'}>
-          <Routes>
-            <Route path='/' element={<Home />}></Route>
-            <Route path='/about' element={<About />}></Route>
-            <Route path='/project' element={<Project />}></Route>
-            <Route path='/contact' element={<Contact />}></Route>
-          </Routes>
+    <div className="site-shell">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <header className="site-header">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Prateek Srivastava home">
+          <span className="brand-mark">P<span>.</span></span>
+          <span className="brand-name">PRATEEK SRIVASTAVA</span>
+        </a>
+        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+          {navItems.map(([id, label]) => (
+            <a key={id} href={'#' + id} onClick={closeMenu} className={activeSection === id ? 'nav-link active' : 'nav-link'}>{label}</a>
+          ))}
+          <a className="nav-availability" href="#contact" onClick={closeMenu}><span /> Available for opportunities</a>
+        </nav>
+        <div className="header-actions">
+          <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme'} title="Toggle theme">
+            {theme === 'dark' ? <FaSun /> : <FaMoon />}
+          </button>
+          <a className="header-cta" href="#contact">Let's talk <FaArrowUpRightFromSquare /></a>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <FaTimes /> : <FaBars />}</button>
         </div>
-      </Router>
+      </header>
+
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="eyebrow-line" /> FULL STACK DEVELOPER <span className="eyebrow-dot">✳</span> INDIA</div>
+            <h1>I build digital<br /><span className="headline-muted">experiences</span><br />that <span className="headline-accent">move</span><span className="headline-period">.</span></h1>
+            <p className="hero-description">I'm Prateek — a full stack developer who enjoys turning complex ideas into useful, polished products. From the first interface to the systems behind it, I care about the details that make software work.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#work">Explore my work <FaArrowRight /></a>
+              <a className="button button-quiet" href="#contact">Get in touch <FaArrowUpRightFromSquare /></a>
+            </div>
+            <div className="hero-meta">
+              <span><i className="status-dot" /> Open to the right opportunity</span>
+              <span className="meta-divider" />
+              <span>Product-minded engineering</span>
+            </div>
+          </div>
+          <div className="hero-art" aria-label="Abstract code and product illustration">
+            <div className="art-orbit orbit-a" /><div className="art-orbit orbit-b" />
+            <div className="art-grid" />
+            <div className="art-card card-back"><span className="code-dot red" /><span className="code-dot yellow" /><span className="code-dot green" /><div className="code-lines"><i /><i /><i /><i /><i /></div></div>
+            <div className="art-card card-front">
+              <div className="card-top"><span className="mini-avatar">PS</span><span><b>Building ideas</b><small>from concept to launch</small></span><span className="live-pill">LIVE</span></div>
+              <div className="terminal-label">const mindset = {'{'}</div>
+              <div className="terminal-row"><span>curiosity</span><b>true</b></div>
+              <div className="terminal-row"><span>craft</span><b>high</b></div>
+              <div className="terminal-row"><span>impact</span><b>always</b></div>
+              <div className="terminal-label">{'}'}</div>
+              <div className="terminal-footer"><span><i /> shipping thoughtful software</span><span>01 / 04</span></div>
+            </div>
+            <div className="floating-chip chip-code"><FaCode /> <span>Clean code</span></div>
+            <div className="floating-chip chip-product"><span className="chip-spark">✳</span> Product thinking</div>
+            <div className="art-caption">DESIGN WITH INTENT. BUILD WITH PURPOSE.</div>
+          </div>
+          <a href="#about" className="scroll-cue"><span className="scroll-line" /> SCROLL TO EXPLORE</a>
+          <div className="hero-index">01 — 05</div>
+        </section>
+
+        <section className="intro-strip">
+          <div className="section-wrap strip-inner"><span className="strip-label">WHAT I DO</span><p>Thoughtful interfaces <b>+</b> dependable engineering <b>+</b> products people enjoy using.</p><span className="strip-symbol">✳</span></div>
+        </section>
+
+        <section className="content-section section-wrap" id="about">
+          <div className="section-heading"><div><span className="section-kicker">01 / A LITTLE ABOUT ME</span><h2>Engineer by craft.<br /><em>Builder by nature.</em></h2></div><p className="section-intro">I like working where technology meets real-world problems — understanding the why, shaping the experience, and building the how.</p></div>
+          <div className="about-grid">
+            <div className="about-story"><p className="large-copy">I’m a full stack developer focused on creating <span>reliable, intuitive and scalable web experiences.</span></p><p>My work spans modern frontend development, backend APIs, database-driven applications and the practical decisions that take a product from an idea to a live experience.</p><p>I enjoy owning the whole journey: asking better questions, simplifying complexity, writing maintainable code and improving the product with every iteration.</p><div className="signature-line"><span className="signature">Prateek Srivastava</span><span className="signature-caption">A curious mind, always building.</span></div></div>
+            <div className="about-facts">
+              <div className="fact-card"><span className="fact-number">01</span><div><b>End-to-end thinking</b><p>Comfortable moving between interfaces, APIs, data and deployment.</p></div></div>
+              <div className="fact-card"><span className="fact-number">02</span><div><b>Product perspective</b><p>Focused on the user journey, not just the feature checklist.</p></div></div>
+              <div className="fact-card"><span className="fact-number">03</span><div><b>Continuous improvement</b><p>Curious about better tools, cleaner systems and stronger outcomes.</p></div></div>
+              <div className="fact-note"><span>MY APPROACH</span><b>Make it useful.<br />Make it clear.<br /><i>Make it last.</i></b></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="skills-section">
+          <div className="section-wrap">
+            <div className="section-heading compact"><div><span className="section-kicker">02 / THE TOOLKIT</span><h2>Tools I use to<br /><em>make things happen.</em></h2></div><p className="section-intro">A practical toolkit for building modern, full stack web applications — and the curiosity to keep learning.</p></div>
+            <div className="skills-grid">{skillGroups.map((group, index) => <div className="skill-group" key={group.title}><div className="skill-group-head"><span>0{index + 1}</span><h3>{group.title}</h3></div><div className="skill-list">{group.items.map((item) => <span className="skill-pill" key={item}>{item}</span>)}</div></div>)}</div>
+          </div>
+        </section>
+
+        <section className="content-section section-wrap work-section" id="work">
+          <div className="section-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Ideas, meet <em>execution.</em></h2></div><p className="section-intro">A selection of products and experiments that reflect how I approach real problems through thoughtful engineering.</p></div>
+          <div className="projects-list">{projects.map((project) => <article className={'project-card ' + (project.featured ? 'project-featured' : '')} key={project.number}>
+            <div className={'project-visual visual-' + project.visual}>
+              <div className="visual-window"><div className="visual-window-top"><span /><span /><span /><b>{project.name}</b></div>
+                {project.visual === 'glam' ? <div className="glam-preview"><div className="glam-nav">GLAMVYA <span>DISCOVER&nbsp;&nbsp; SERVICES&nbsp;&nbsp; ACCOUNT</span></div><div className="glam-content"><small>BEAUTY, ON YOUR TERMS</small><strong>Your moment.<br /><i>Your beauty.</i></strong><span className="glam-cta">EXPLORE SERVICES ↗</span></div><div className="glam-side">BOOK · CONNECT · GLOW</div></div> : project.visual === 'flow' ? <div className="flow-preview"><div className="flow-sidebar"><i /><i /><i /><i /></div><div className="flow-main"><small>WORKSPACE / OVERVIEW</small><b>Good work,<br />in motion.</b><div className="flow-bars"><i /><i /><i /></div></div></div> : <div className="pdf-preview"><div className="pdf-sheet"><span>PDF</span><b>Make documents<br />work for you.</b><i /><i /><i /></div><div className="pdf-tools">MERGE&nbsp; · &nbsp;CONVERT&nbsp; · &nbsp;ORGANIZE</div></div>}
+              </div>
+              <span className="project-index">{project.number} / 03</span>
+            </div>
+            <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">Explore repository <FaArrowUpRightFromSquare /></a></div>
+          </article>)}</div>
+          <div className="work-footnote"><span>MORE WORK IN PROGRESS</span><span>Always learning. Always building. <i>↗</i></span></div>
+        </section>
+
+        <section className="experience-section" id="experience">
+          <div className="section-wrap">
+            <div className="section-heading"><div><span className="section-kicker">04 / THE JOURNEY</span><h2>Experience that<br /><em>keeps evolving.</em></h2></div><p className="section-intro">A growing journey across development teams, product challenges and hands-on learning.</p></div>
+            <div className="timeline">{experience.map((item, index) => <div className="timeline-item" key={item.company}><div className="timeline-marker"><span>0{index + 1}</span></div><div className="timeline-content"><div className="timeline-top"><h3>{item.company}</h3><span>{index === 2 ? 'FOUNDATION' : 'PROFESSIONAL EXPERIENCE'}</span></div><b>{item.role}</b><p>{item.note}</p></div></div>)}</div>
+            <div className="journey-note"><span className="note-icon">✳</span><p>Every project adds a new perspective. The goal stays the same: <b>build better software and create meaningful impact.</b></p></div>
+          </div>
+        </section>
+
+        <section className="contact-section section-wrap" id="contact">
+          <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">05 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer">Connect on GitHub <FaArrowUpRightFromSquare /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
+        </section>
+      </main>
+
+      <footer className="site-footer section-wrap"><a className="footer-brand" href="#home">P<span>.</span></a><span>© {new Date().getFullYear()} Prateek Srivastava. Built with intent.</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
     </div>
   )
 }
