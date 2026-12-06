@@ -16,7 +16,7 @@ const projects = [
     featured: true,
     category: 'PERSONAL',
     visual: 'glam',
-    link: 'https://github.com/PrateekSrivastava1996/glam-marketplace'
+    link: 'https://glam-marketplace-hazel.vercel.app/en'
   },
   {
     number: '02',
@@ -218,7 +218,7 @@ function App() {
                   <span className="project-category">{project.category}</span>
                   <span className="project-corner">↗</span>
                 </div>
-                <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.slice(0,5).map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link === 'https://github.com/PrateekSrivastava1996' ? '#contact' : project.link} target={project.link === 'https://github.com/PrateekSrivastava1996' ? undefined : '_blank'} rel="noreferrer">{project.link === 'https://github.com/PrateekSrivastava1996' ? 'Discuss this work' : project.link.includes('github.com') ? 'Explore repository' : 'Visit live project'} <FaArrowRight /></a></div>
+                <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.slice(0,5).map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link === 'https://github.com/PrateekSrivastava1996' ? '#contact' : project.link} target={project.link === 'https://github.com/PrateekSrivastava1996' ? undefined : '_blank'} rel="noreferrer">{project.name === 'GLAMVYA' ? 'Visit website' : project.link === 'https://github.com/PrateekSrivastava1996' ? 'Discuss this work' : project.link.includes('github.com') ? 'Explore repository' : 'Visit live project'} <FaArrowRight /></a></div>
               </motion.article>)}
             </AnimatePresence>
           </motion.div>
