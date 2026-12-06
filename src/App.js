@@ -112,7 +112,7 @@ function App() {
 
   const visibleProjects = useMemo(() => projectFilter === 'ALL' ? projects : projects.filter((project) => project.category === projectFilter), [projectFilter])
   const closeMenu = () => setMenuOpen(false)
-  const navItems = [['home', 'Home'], ['about', 'About'], ['work', 'Work'], ['experience', 'Career'], ['contact', 'Contact'], ['ai-lab', 'AI Lab']]
+  const navItems = [['home', 'Home'], ['about', 'About'], ['work', 'Work'], ['experience', 'Career'], ['contact', 'Contact'], ['ai-lab', 'AI Chat']]
 
   return (
     <div className="site-shell">
@@ -218,7 +218,7 @@ function App() {
                   <span className="project-category">{project.category}</span>
                   <span className="project-corner">↗</span>
                 </div>
-                <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.slice(0,5).map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">{project.link.includes('github.com') ? 'View project details' : 'Visit live project'} <FaArrowRight /></a></div>
+                <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.slice(0,5).map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link === 'https://github.com/PrateekSrivastava1996' ? '#contact' : project.link} target={project.link === 'https://github.com/PrateekSrivastava1996' ? undefined : '_blank'} rel="noreferrer">{project.link === 'https://github.com/PrateekSrivastava1996' ? 'Discuss this work' : project.link.includes('github.com') ? 'Explore repository' : 'Visit live project'} <FaArrowRight /></a></div>
               </motion.article>)}
             </AnimatePresence>
           </motion.div>
@@ -237,11 +237,11 @@ function App() {
         <section className="ai-lab-section" id="ai-lab">
           <div className="section-wrap ai-lab-inner">
             <div className="ai-visual" aria-hidden="true"><div className="ai-orbit ai-orbit-one" /><div className="ai-orbit ai-orbit-two" /><div className="ai-core"><span>PS</span></div><i className="ai-particle particle-one" /><i className="ai-particle particle-two" /><i className="ai-particle particle-three" /></div>
-            <div className="ai-copy"><span className="section-kicker">06 / INTELLIGENCE IN MOTION</span><h2>Curiosity is my<br/><em>favorite framework.</em></h2><p>I explore how AI can make digital products more useful — from intelligent workflows to better ways of finding, understanding and acting on information.</p><div className="ai-status"><span><i /> EXPLORING AI-ASSISTED EXPERIENCES</span><span>HUMAN-CENTERED BY DESIGN</span></div></div>
+            <div className="ai-copy"><span className="section-kicker">05 / INTELLIGENCE IN MOTION</span><h2>Curiosity is my<br/><em>favorite framework.</em></h2><p>I explore how AI can make digital products more useful — from intelligent workflows to better ways of finding, understanding and acting on information.</p><div className="ai-status"><span><i /> EXPLORING AI-ASSISTED EXPERIENCES</span><span>HUMAN-CENTERED BY DESIGN</span></div></div>
           </div>
         </section>
         <section className="contact-section section-wrap" id="contact">
-          <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">05 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="mailto:prateeksri121@gmail.com">Email me <FaExternalLinkAlt /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><a href="mailto:prateeksri121@gmail.com">prateeksri121@gmail.com</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
+          <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">06 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="mailto:prateeksri121@gmail.com">Email me <FaExternalLinkAlt /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><a href="mailto:prateeksri121@gmail.com">prateeksri121@gmail.com</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
         </section>
       </main>
 
