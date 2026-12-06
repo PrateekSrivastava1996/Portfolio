@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import {
-  FaArrowRight, FaExternalLinkAlt, FaBars, FaCheck,
-  FaCode, FaGithub, FaLinkedin, FaMoon, FaSun, FaTimes
+  FaArrowRight, FaExternalLinkAlt, FaBars,
+  FaCode, FaGithub, FaMoon, FaSun, FaTimes
 } from 'react-icons/fa'
 import './App.css'
 
