@@ -20,8 +20,9 @@ const projects = [
     number: '02',
     name: 'ProjectFlow',
     type: 'Project management experience',
-    description: 'A web product focused on organizing work into a clear, structured experience — from planning and collaboration to execution.',
-    tags: ['React', 'JavaScript', 'Web application'],
+    type: 'SaaS project-management platform · In development',
+    description: 'A SaaS project-management platform designed around organizations, projects, tasks, collaboration and real-time updates, with a typed API, background jobs and a relational data layer.',
+    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Socket.IO'],
     visual: 'flow',
     link: 'https://github.com/PrateekSrivastava1996/projectflow'
   },
@@ -103,7 +104,7 @@ function App() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> FULL STACK DEVELOPER <span className="eyebrow-dot">✳</span> INDIA</div>
             <h1>I build digital<br /><span className="headline-muted">experiences</span><br />that <span className="headline-accent">move</span><span className="headline-period">.</span></h1>
-            <p className="hero-description">I'm Prateek — a full stack developer who enjoys turning complex ideas into useful, polished products. From the first interface to the systems behind it, I care about the details that make software work.</p>
+            <p className="hero-description">I'm Prateek — a full stack developer and product builder with 4.5+ years of experience building scalable web applications and meaningful digital products. From the first interface to the systems behind it, I care about the details that make software work.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work <FaArrowRight /></a>
               <a className="button button-quiet" href="#contact">Get in touch <FaExternalLinkAlt /></a>
@@ -111,7 +112,7 @@ function App() {
             <div className="hero-meta">
               <span><i className="status-dot" /> Open to the right opportunity</span>
               <span className="meta-divider" />
-              <span>Product-minded engineering</span>
+              <span>4.5+ years · Product-minded engineering</span>
             </div>
           </div>
           <div className="hero-art" aria-label="Abstract code and product illustration">
@@ -142,7 +143,7 @@ function App() {
         <section className="content-section section-wrap" id="about">
           <div className="section-heading"><div><span className="section-kicker">01 / A LITTLE ABOUT ME</span><h2>Engineer by craft.<br /><em>Builder by nature.</em></h2></div><p className="section-intro">I like working where technology meets real-world problems — understanding the why, shaping the experience, and building the how.</p></div>
           <div className="about-grid">
-            <div className="about-story"><p className="large-copy">I’m a full stack developer focused on creating <span>reliable, intuitive and scalable web experiences.</span></p><p>My work spans modern frontend development, backend APIs, database-driven applications and the practical decisions that take a product from an idea to a live experience.</p><p>I enjoy owning the whole journey: asking better questions, simplifying complexity, writing maintainable code and improving the product with every iteration.</p><div className="signature-line"><span className="signature">Prateek Srivastava</span><span className="signature-caption">A curious mind, always building.</span></div></div>
+            <div className="about-story"><p className="large-copy">I’m a full stack developer focused on creating <span>reliable, intuitive and scalable web experiences.</span></p><p>My work spans modern frontend development, backend APIs, database-driven applications and the practical decisions that take a product from an idea to a live experience.</p><p>I enjoy owning the whole journey: asking better questions, simplifying complexity, writing maintainable code and improving the product with every iteration.</p><div className="signature-line"><span className="signature">Prateek Srivastava</span><span className="signature-caption">Building scalable web applications and meaningful digital products.</span></div></div>
             <div className="about-facts">
               <div className="fact-card"><span className="fact-number">01</span><div><b>End-to-end thinking</b><p>Comfortable moving between interfaces, APIs, data and deployment.</p></div></div>
               <div className="fact-card"><span className="fact-number">02</span><div><b>Product perspective</b><p>Focused on the user journey, not just the feature checklist.</p></div></div>
@@ -176,7 +177,7 @@ function App() {
         <section className="experience-section" id="experience">
           <div className="section-wrap">
             <div className="section-heading"><div><span className="section-kicker">04 / THE JOURNEY</span><h2>Experience that<br /><em>keeps evolving.</em></h2></div><p className="section-intro">A growing journey across development teams, product challenges and hands-on learning.</p></div>
-            <div className="timeline">{experience.map((item, index) => <div className="timeline-item" key={item.company}><div className="timeline-marker"><span>0{index + 1}</span></div><div className="timeline-content"><div className="timeline-top"><h3>{item.company}</h3><span>{index === 2 ? 'FOUNDATION' : 'PROFESSIONAL EXPERIENCE'}</span></div><b>{item.role}</b><p>{item.note}</p></div></div>)}</div>
+            <div className="timeline">{experience.map((item, index) => <div className="timeline-item" key={item.company}><div className="timeline-marker"><span>0{index + 1}</span></div><div className="timeline-content"><div className="timeline-top"><h3>{item.company}</h3><span>{index === 2 ? 'JAN — JUL 2021' : 'PROFESSIONAL EXPERIENCE'}</span></div><b>{item.role}</b><p>{item.note}</p></div></div>)}</div>
             <div className="journey-note"><span className="note-icon">✳</span><p>Every project adds a new perspective. The goal stays the same: <b>build better software and create meaningful impact.</b></p></div>
           </div>
         </section>
