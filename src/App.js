@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   FaArrowRight, FaExternalLinkAlt, FaBars,
   FaCode, FaGithub, FaMoon, FaSun, FaTimes
@@ -13,22 +14,25 @@ const projects = [
     description: 'A managed beauty-booking marketplace connecting customers with verified beauty professionals. Designed around reliable booking, artist assignment, payments and a thoughtful multi-role experience.',
     tags: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Razorpay'],
     featured: true,
+    category: 'PERSONAL',
     visual: 'glam',
     link: 'https://github.com/PrateekSrivastava1996/glam-marketplace'
   },
   {
     number: '02',
     name: 'ProjectFlow',
-    type: 'SaaS project-management platform · In development',
-    description: 'A SaaS project-management platform designed around organizations, projects, tasks, collaboration and real-time updates, with a typed API, background jobs and a relational data layer.',
+    type: 'SaaS · In development',
+    category: 'WIP',
+    description: 'A planned project-management SaaS for organizations, projects and tasks, with typed APIs, a relational data layer, background jobs and real-time collaboration.',
     tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Socket.IO'],
     visual: 'flow',
-    link: 'https://github.com/PrateekSrivastava1996/projectflow'
+    link: 'https://github.com/PrateekSrivastava1996'
   },
   {
     number: '03',
     name: 'CargoRx-SCMS',
-    type: 'Logistics · Order & trip management',
+    type: 'Company work · Logistics platform',
+    category: 'COMPANY',
     description: 'Contributed to a logistics supply-chain management platform, building order and trip management pages, modular React components, API integrations and real-time update improvements. Deployed the React SPA with Google Cloud Storage and a global CDN.',
     tags: ['React', 'JavaScript', 'REST APIs', 'Google Cloud Storage', 'CDN'],
     visual: 'flow',
@@ -37,7 +41,8 @@ const projects = [
   {
     number: '04',
     name: 'TopResume.com',
-    type: 'Enterprise · Next.js platform',
+    type: 'Company work · Enterprise platform',
+    category: 'COMPANY',
     description: 'Worked on scalable Next.js Server and Client Components, internationalization, multi-domain routing, SEO-friendly architecture and performance improvements.',
     tags: ['Next.js', 'React', 'i18n', 'SSR', 'SEO'],
     visual: 'pdf',
@@ -46,7 +51,8 @@ const projects = [
   {
     number: '05',
     name: 'Scholarops.com',
-    type: 'In-house · Job portal',
+    type: 'Company work · Job portal',
+    category: 'COMPANY',
     description: 'Developed frontend and admin features for a Canada-focused job portal, including document verification, job status, authentication and employer/job seeker workflows.',
     tags: ['React', 'JavaScript', 'Admin UI', 'Authentication'],
     visual: 'flow',
@@ -55,21 +61,13 @@ const projects = [
   {
     number: '06',
     name: 'BISI Blvd',
-    type: 'Booking & payments',
+    type: 'Company work · Booking & payments',
+    category: 'COMPANY',
     description: 'Built booking and payment functionality alongside an admin panel for salon users, services and business types.',
     tags: ['React', 'JavaScript', 'Booking', 'Payments'],
     visual: 'glam',
     link: 'https://github.com/PrateekSrivastava1996'
   },
-  {
-    number: '07',
-    name: 'ProjectFlow',
-    type: 'SaaS project-management platform · In development',
-    description: 'A planned collaboration platform for organizations, projects and tasks, with typed APIs, relational data, background jobs and real-time updates.',
-    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Socket.IO'],
-    visual: 'flow',
-    link: 'https://github.com/PrateekSrivastava1996'
-  }
 ]
 
 const skillGroups = [
@@ -91,6 +89,7 @@ function App() {
   })
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [projectFilter, setProjectFilter] = useState('ALL')
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -99,17 +98,21 @@ function App() {
 
   useEffect(() => {
     const sections = document.querySelectorAll('main section[id]')
+    const revealItems = document.querySelectorAll('.section-heading, .about-story, .about-facts, .skill-group, .timeline-item, .contact-panel, .project-card, .intro-strip')
+    const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target) } }), { threshold: 0.12 })
+    revealItems.forEach((item) => revealObserver.observe(item))
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) setActiveSection(entry.target.id)
       })
     }, { rootMargin: '-35% 0px -55% 0px' })
     sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    return () => { observer.disconnect(); revealObserver.disconnect() }
   }, [])
 
+  const visibleProjects = useMemo(() => projectFilter === 'ALL' ? projects : projects.filter((project) => project.category === projectFilter), [projectFilter])
   const closeMenu = () => setMenuOpen(false)
-  const navItems = [['home', 'Home'], ['about', 'About'], ['work', 'Work'], ['experience', 'Experience'], ['contact', 'Contact']]
+  const navItems = [['home', 'Home'], ['about', 'About'], ['work', 'Work'], ['experience', 'Career'], ['contact', 'Contact'], ['ai-lab', 'AI Lab']]
 
   return (
     <div className="site-shell">
@@ -151,7 +154,7 @@ function App() {
               <span>4.5 years · Product-minded engineering</span>
             </div>
           </div>
-          <div className="hero-art" aria-label="Abstract code and product illustration">
+          <motion.div className="hero-art" aria-label="Animated code and product illustration" initial={{ opacity: 0, scale: 0.88, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1], delay: 0.2 }}>
             <div className="art-orbit orbit-a" /><div className="art-orbit orbit-b" />
             <div className="art-grid" />
             <div className="art-card card-back"><span className="code-dot red" /><span className="code-dot yellow" /><span className="code-dot green" /><div className="code-lines"><i /><i /><i /><i /><i /></div></div>
@@ -167,9 +170,9 @@ function App() {
             <div className="floating-chip chip-code"><FaCode /> <span>Clean code</span></div>
             <div className="floating-chip chip-product"><span className="chip-spark">✳</span> Product thinking</div>
             <div className="art-caption">DESIGN WITH INTENT. BUILD WITH PURPOSE.</div>
-          </div>
+          </motion.div>
           <a href="#about" className="scroll-cue"><span className="scroll-line" /> SCROLL TO EXPLORE</a>
-          <div className="hero-index">01 — 05</div>
+          <div className="hero-index">01 — 06</div>
         </section>
 
         <section className="intro-strip">
@@ -198,16 +201,28 @@ function App() {
 
         <section className="content-section section-wrap work-section" id="work">
           <div className="section-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Ideas, meet <em>execution.</em></h2></div><p className="section-intro">A selection of products and experiments that reflect how I approach real problems through thoughtful engineering.</p></div>
-          <div className="projects-list">{projects.map((project) => <article className={'project-card ' + (project.featured ? 'project-featured' : '')} key={project.number}>
-            <div className={'project-visual visual-' + project.visual}>
-              <div className="visual-window"><div className="visual-window-top"><span /><span /><span /><b>{project.name}</b></div>
-                {project.visual === 'glam' ? <div className="glam-preview"><div className="glam-nav">GLAMVYA <span>DISCOVER&nbsp;&nbsp; SERVICES&nbsp;&nbsp; ACCOUNT</span></div><div className="glam-content"><small>BEAUTY, ON YOUR TERMS</small><strong>Your moment.<br /><i>Your beauty.</i></strong><span className="glam-cta">EXPLORE SERVICES ↗</span></div><div className="glam-side">BOOK · CONNECT · GLOW</div></div> : project.visual === 'flow' ? <div className="flow-preview"><div className="flow-sidebar"><i /><i /><i /><i /></div><div className="flow-main"><small>WORKSPACE / OVERVIEW</small><b>Good work,<br />in motion.</b><div className="flow-bars"><i /><i /><i /></div></div></div> : <div className="pdf-preview"><div className="pdf-sheet"><span>PDF</span><b>Make documents<br />work for you.</b><i /><i /><i /></div><div className="pdf-tools">MERGE&nbsp; · &nbsp;CONVERT&nbsp; · &nbsp;ORGANIZE</div></div>}
-              </div>
-              <span className="project-index">{project.number} / 07</span>
+          <div className="work-console">
+            <div className="work-console-top"><span><i /> PROJECT_DATABASE</span><span>06 ENTRIES / CURATED</span></div>
+            <div className="project-filters" role="tablist" aria-label="Filter projects">
+              {[['ALL','ALL WORK'],['PERSONAL','PERSONAL'],['COMPANY','COMPANY'],['WIP','IN PROGRESS']].map(([value,label]) => <button key={value} role="tab" aria-selected={projectFilter === value} className={projectFilter === value ? 'project-filter active' : 'project-filter'} onClick={() => setProjectFilter(value)}>{label}<span>{value === 'ALL' ? projects.length : projects.filter((p) => p.category === value).length.toString().padStart(2,'0')}</span></button>)}
             </div>
-            <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">Explore repository <FaExternalLinkAlt /></a></div>
-          </article>)}</div>
-          <div className="work-footnote"><span>MORE WORK IN PROGRESS</span><span>Always learning. Always building. <i>↗</i></span></div>
+          </div>
+          <motion.div layout className="projects-grid">
+            <AnimatePresence mode="popLayout">
+              {visibleProjects.map((project,index) => <motion.article layout key={project.number} className={'project-card project-tile ' + (project.featured ? 'project-featured' : '')} initial={{ opacity: 0, y: 26, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -16, scale: 0.97 }} transition={{ duration: 0.42, delay: index * 0.045, ease: [0.2,0.7,0.2,1] }}>
+                <div className={'project-visual visual-' + project.visual}>
+                  <div className="visual-window"><div className="visual-window-top"><span /><span /><span /><b>{project.name}</b></div>
+                    {project.visual === 'glam' ? <div className="glam-preview"><div className="glam-nav">GLAMVYA <span>DISCOVER&nbsp;&nbsp; SERVICES&nbsp;&nbsp; ACCOUNT</span></div><div className="glam-content"><small>BEAUTY, ON YOUR TERMS</small><strong>Your moment.<br /><i>Your beauty.</i></strong><span className="glam-cta">EXPLORE SERVICES ↗</span></div><div className="glam-side">BOOK · CONNECT · GLOW</div></div> : <div className="flow-preview"><div className="flow-sidebar"><i /><i /><i /><i /></div><div className="flow-main"><small>{project.category} / PRODUCT PREVIEW</small><b>{project.visual === 'pdf' ? <>Build for<br/>the next scale.</> : <>Workflows<br/>that connect.</>}</b><div className="flow-bars"><i /><i /><i /></div></div></div>}
+                  </div>
+                  <span className="project-index">{project.number} / 06</span>
+                  <span className="project-category">{project.category}</span>
+                  <span className="project-corner">↗</span>
+                </div>
+                <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.slice(0,5).map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">{project.link.includes('github.com') ? 'View project details' : 'Visit live project'} <FaArrowRight /></a></div>
+              </motion.article>)}
+            </AnimatePresence>
+          </motion.div>
+          <div className="work-footnote"><span>END_OF_PROJECT_LOG</span><span>Personal builds, team contributions & ongoing experiments <i>↗</i></span></div>
         </section>
 
         <section className="experience-section" id="experience">
@@ -219,6 +234,12 @@ function App() {
           </div>
         </section>
 
+        <section className="ai-lab-section" id="ai-lab">
+          <div className="section-wrap ai-lab-inner">
+            <div className="ai-visual" aria-hidden="true"><div className="ai-orbit ai-orbit-one" /><div className="ai-orbit ai-orbit-two" /><div className="ai-core"><span>PS</span></div><i className="ai-particle particle-one" /><i className="ai-particle particle-two" /><i className="ai-particle particle-three" /></div>
+            <div className="ai-copy"><span className="section-kicker">06 / INTELLIGENCE IN MOTION</span><h2>Curiosity is my<br/><em>favorite framework.</em></h2><p>I explore how AI can make digital products more useful — from intelligent workflows to better ways of finding, understanding and acting on information.</p><div className="ai-status"><span><i /> EXPLORING AI-ASSISTED EXPERIENCES</span><span>HUMAN-CENTERED BY DESIGN</span></div></div>
+          </div>
+        </section>
         <section className="contact-section section-wrap" id="contact">
           <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">05 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="mailto:prateeksri121@gmail.com">Email me <FaExternalLinkAlt /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><a href="mailto:prateeksri121@gmail.com">prateeksri121@gmail.com</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
         </section>
