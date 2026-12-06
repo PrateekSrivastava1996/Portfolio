@@ -213,3 +213,6 @@ html { scroll-behavior: smooth; }
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
   .section-heading,.about-story,.about-facts,.skill-group,.timeline-item,.contact-panel,.project-card,.intro-strip { opacity:1; transform:none; }
 }
+
+/* Project tiles animate through Framer Motion; do not hide them behind scroll-reveal state. */
+.projects-grid .project-card { opacity:1; transform:none; }
