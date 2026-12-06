@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import {
-  FaArrowRight, FaArrowUpRightFromSquare, FaBars, FaCheck,
+  FaArrowRight, FaExternalLinkAlt, FaBars, FaCheck,
   FaCode, FaGithub, FaLinkedin, FaMoon, FaSun, FaTimes
 } from 'react-icons/fa'
 import './App.css'
@@ -93,7 +93,7 @@ function App() {
           <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme'} title="Toggle theme">
             {theme === 'dark' ? <FaSun /> : <FaMoon />}
           </button>
-          <a className="header-cta" href="#contact">Let's talk <FaArrowUpRightFromSquare /></a>
+          <a className="header-cta" href="#contact">Let's talk <FaExternalLinkAlt /></a>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <FaTimes /> : <FaBars />}</button>
         </div>
       </header>
@@ -106,7 +106,7 @@ function App() {
             <p className="hero-description">I'm Prateek — a full stack developer who enjoys turning complex ideas into useful, polished products. From the first interface to the systems behind it, I care about the details that make software work.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work <FaArrowRight /></a>
-              <a className="button button-quiet" href="#contact">Get in touch <FaArrowUpRightFromSquare /></a>
+              <a className="button button-quiet" href="#contact">Get in touch <FaExternalLinkAlt /></a>
             </div>
             <div className="hero-meta">
               <span><i className="status-dot" /> Open to the right opportunity</span>
@@ -168,7 +168,7 @@ function App() {
               </div>
               <span className="project-index">{project.number} / 03</span>
             </div>
-            <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">Explore repository <FaArrowUpRightFromSquare /></a></div>
+            <div className="project-info"><div className="project-type">{project.type}</div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><a className="project-link" href={project.link} target="_blank" rel="noreferrer">Explore repository <FaExternalLinkAlt /></a></div>
           </article>)}</div>
           <div className="work-footnote"><span>MORE WORK IN PROGRESS</span><span>Always learning. Always building. <i>↗</i></span></div>
         </section>
@@ -182,7 +182,7 @@ function App() {
         </section>
 
         <section className="contact-section section-wrap" id="contact">
-          <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">05 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer">Connect on GitHub <FaArrowUpRightFromSquare /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
+          <div className="contact-panel"><div className="contact-orbit" /><span className="section-kicker">05 / HAVE A GOOD ONE IN MIND?</span><h2>Let's make<br /><em>something matter.</em></h2><p>Have a role, a product idea or a project that needs a thoughtful developer? I'd love to hear what you're working on.</p><a className="button button-primary contact-button" href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer">Connect on GitHub <FaExternalLinkAlt /></a><div className="contact-links"><a href="https://github.com/PrateekSrivastava1996" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a><span className="contact-separator">/</span><span className="contact-note">Open to meaningful conversations</span></div></div>
         </section>
       </main>
 
