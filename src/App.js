@@ -19,7 +19,6 @@ const projects = [
   {
     number: '02',
     name: 'ProjectFlow',
-    type: 'Project management experience',
     type: 'SaaS project-management platform · In development',
     description: 'A SaaS project-management platform designed around organizations, projects, tasks, collaboration and real-time updates, with a typed API, background jobs and a relational data layer.',
     tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Socket.IO'],
@@ -28,25 +27,62 @@ const projects = [
   },
   {
     number: '03',
-    name: 'PDF Web',
-    type: 'Document utility',
-    description: 'A browser-based PDF utility project exploring practical document workflows and a straightforward user experience.',
-    tags: ['JavaScript', 'Web', 'PDF'],
+    name: 'CargoRx-SCMS',
+    type: 'Logistics · Order & trip management',
+    description: 'Contributed to a logistics supply-chain management platform, building order and trip management pages, modular React components, API integrations and real-time update improvements. Deployed the React SPA with Google Cloud Storage and a global CDN.',
+    tags: ['React', 'JavaScript', 'REST APIs', 'Google Cloud Storage', 'CDN'],
+    visual: 'flow',
+    link: 'https://github.com/PrateekSrivastava1996'
+  },
+  {
+    number: '04',
+    name: 'TopResume.com',
+    type: 'Enterprise · Next.js platform',
+    description: 'Worked on scalable Next.js Server and Client Components, internationalization, multi-domain routing, SEO-friendly architecture and performance improvements.',
+    tags: ['Next.js', 'React', 'i18n', 'SSR', 'SEO'],
     visual: 'pdf',
-    link: 'https://github.com/PrateekSrivastava1996/pdf_web'
+    link: 'https://www.topresume.com/'
+  },
+  {
+    number: '05',
+    name: 'Scholarops.com',
+    type: 'In-house · Job portal',
+    description: 'Developed frontend and admin features for a Canada-focused job portal, including document verification, job status, authentication and employer/job seeker workflows.',
+    tags: ['React', 'JavaScript', 'Admin UI', 'Authentication'],
+    visual: 'flow',
+    link: 'https://scholarops.com/'
+  },
+  {
+    number: '06',
+    name: 'BISI Blvd',
+    type: 'Booking & payments',
+    description: 'Built booking and payment functionality alongside an admin panel for salon users, services and business types.',
+    tags: ['React', 'JavaScript', 'Booking', 'Payments'],
+    visual: 'glam',
+    link: 'https://github.com/PrateekSrivastava1996'
+  },
+  {
+    number: '07',
+    name: 'ProjectFlow',
+    type: 'SaaS project-management platform · In development',
+    description: 'A planned collaboration platform for organizations, projects and tasks, with typed APIs, relational data, background jobs and real-time updates.',
+    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Socket.IO'],
+    visual: 'flow',
+    link: 'https://github.com/PrateekSrivastava1996'
   }
 ]
 
 const skillGroups = [
-  { title: 'Frontend', items: ['React.js', 'Next.js', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap'] },
-  { title: 'Backend & data', items: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs', 'MySQL'] },
-  { title: 'Tools & delivery', items: ['Git & GitHub', 'Vercel', 'Render', 'Postman', 'SEO', 'Performance optimization'] }
+  { title: 'Frontend', items: ['React.js', 'Next.js', 'JavaScript', 'HTML5', 'CSS3', 'Redux', 'Redux Toolkit', 'Bootstrap'] },
+  { title: 'Backend & data', items: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'MySQL', 'PHP', 'web3.js'] },
+  { title: 'Cloud & delivery', items: ['GCP', 'Google Cloud Storage', 'CDN', 'AWS S3', 'AWS EC2', 'CI/CD', 'Git & GitHub', 'SEO', 'SSR / SSG', 'i18n'] }
 ]
 
 const experience = [
-  { company: 'Eminence Technology', role: 'Full Stack / React development', note: 'Building and maintaining web application experiences across frontend and backend workflows.' },
-  { company: 'Chetu', role: 'Full Stack / React development', note: 'Working on application features, integrations and production-focused web development.' },
-  { company: 'Arudan Technologies', role: 'Full Stack Developer Trainee', note: 'Developed foundational skills across web development and application engineering.' }
+  { company: 'Chetu INC.', role: 'Full Stack Developer / React Developer', period: 'AUG 2023 — JUN 2026', note: 'Developed scalable React and Next.js applications, reusable interfaces, REST APIs and Express services with MongoDB. Worked with Redux Toolkit, performance optimization, API integrations, code reviews and mentoring.' },
+  { company: 'NADCAB Technology', role: 'React Developer', period: 'MAY 2023 — JUL 2023', note: 'Built responsive React interfaces, integrated APIs and collaborated with the blockchain team on frontend functionality using web3.js.' },
+  { company: 'Eminence Technology', role: 'Full Stack Developer / React Developer', period: 'AUG 2021 — APR 2023', note: 'Developed responsive web applications with reusable React components, frontend logic, API integration and application-level debugging across frontend and backend workflows.' },
+  { company: 'Arudan Technologies Pvt. Ltd.', role: 'Full Stack Developer Trainee', period: 'JAN 2021 — JUL 2021', note: 'Completed seven months of full stack training covering HTML, CSS, JavaScript, MySQL, jQuery, Bootstrap and PHP, with hands-on web interface and database fundamentals.' }
 ]
 
 function App() {
@@ -104,7 +140,7 @@ function App() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> FULL STACK DEVELOPER <span className="eyebrow-dot">✳</span> INDIA</div>
             <h1>I build digital<br /><span className="headline-muted">experiences</span><br />that <span className="headline-accent">move</span><span className="headline-period">.</span></h1>
-            <p className="hero-description">I'm Prateek — a full stack developer and product builder with 4.5+ years of experience building scalable web applications and meaningful digital products. From the first interface to the systems behind it, I care about the details that make software work.</p>
+            <p className="hero-description">I'm Prateek — a full stack developer and product builder with 4.5 years of professional experience building scalable web applications and meaningful digital products. From the first interface to the systems behind it, I care about the details that make software work.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work <FaArrowRight /></a>
               <a className="button button-quiet" href="#contact">Get in touch <FaExternalLinkAlt /></a>
@@ -112,7 +148,7 @@ function App() {
             <div className="hero-meta">
               <span><i className="status-dot" /> Open to the right opportunity</span>
               <span className="meta-divider" />
-              <span>4.5+ years · Product-minded engineering</span>
+              <span>4.5 years · Product-minded engineering</span>
             </div>
           </div>
           <div className="hero-art" aria-label="Abstract code and product illustration">
@@ -177,7 +213,7 @@ function App() {
         <section className="experience-section" id="experience">
           <div className="section-wrap">
             <div className="section-heading"><div><span className="section-kicker">04 / THE JOURNEY</span><h2>Experience that<br /><em>keeps evolving.</em></h2></div><p className="section-intro">A growing journey across development teams, product challenges and hands-on learning.</p></div>
-            <div className="timeline">{experience.map((item, index) => <div className="timeline-item" key={item.company}><div className="timeline-marker"><span>0{index + 1}</span></div><div className="timeline-content"><div className="timeline-top"><h3>{item.company}</h3><span>{index === 2 ? 'JAN — JUL 2021' : 'PROFESSIONAL EXPERIENCE'}</span></div><b>{item.role}</b><p>{item.note}</p></div></div>)}</div>
+            <div className="timeline">{experience.map((item, index) => <div className="timeline-item" key={item.company}><div className="timeline-marker"><span>0{index + 1}</span></div><div className="timeline-content"><div className="timeline-top"><h3>{item.company}</h3><span>{item.period}</span></div><b>{item.role}</b><p>{item.note}</p></div></div>)}</div>
             <div className="journey-note"><span className="note-icon">✳</span><p>Every project adds a new perspective. The goal stays the same: <b>build better software and create meaningful impact.</b></p></div>
           </div>
         </section>
